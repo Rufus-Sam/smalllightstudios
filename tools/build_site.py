@@ -152,7 +152,33 @@ phos = head("Phos &amp; Kin: daily quotes, birthday reminders and festival cards
     <a href="https://www.facebook.com/phosandkin/">Facebook</a><a href="https://whatsapp.com/channel/0029Vb97SZf0lwgmgV94i334">WhatsApp Channel</a>
     <a href="https://pinterest.com/phosandkin">Pinterest</a><a href="https://www.threads.com/@phosandkin">Threads</a><a href="https://x.com/phosandkin">X</a>
   </div>
-  <p class="note" style="color:#fff;opacity:.8;margin:24px 0 0"><a href="{PK_PRIV}">Privacy policy</a></p>
+  <p class="note" style="color:#fff;opacity:.8;margin:24px 0 0"><a href="/phosandkin/videos/">How-to videos</a> · <a href="{PK_PRIV}">Privacy policy</a></p>
+</div></section>
+''' + footer
+
+import json as _json, html as _html
+_vids = _json.loads((pathlib.Path(__file__).parent / "phosandkin-videos.json").read_text())
+_cards = "\n".join(
+    f'''    <a class="vcard" href="https://www.youtube.com/watch?v={v["id"]}" rel="noopener">
+      <img src="/phosandkin/videos/{v["thumb"]}" alt="" width="1280" height="720" loading="lazy">
+      <h3>{_html.escape(v["title"])}</h3><p>{_html.escape(v["about"])}</p></a>''' for v in _vids)
+pk_videos = head("Phos &amp; Kin videos: how to use the app",
+            "Short how-to videos for Phos &amp; Kin: daily quotes, birthday reminders, cards, activities, Memory Books and the Wish Jar.",
+            "https://smalllightstudios.com/phosandkin/videos/", "https://smalllightstudios.com/phosandkin/videos/tutorial-0-overview.jpg", "/phosandkin/icon.png",
+            '<meta name="twitter:site" content="@phosandkin">\n') + f'''
+<section class="p-hero phos"><div class="wrap" style="grid-template-columns:1fr">
+  <div>
+    <img class="icon" src="/phosandkin/icon.png" alt="Phos &amp; Kin icon">
+    <h1>Phos &amp; Kin videos</h1>
+    <p class="lead">Short videos that show how to use the app. Each one opens on YouTube.</p>
+    <a class="btn btn-white" href="https://www.youtube.com/@phosandkin">See all on YouTube</a>
+  </div>
+</div></section>
+<section><div class="wrap">
+  <div class="vgrid">
+{_cards}
+  </div>
+  <p class="note" style="margin-top:32px"><a href="/phosandkin/">Back to Phos &amp; Kin</a> · <a href="{PK}">Get it free on Google Play</a></p>
 </div></section>
 ''' + footer
 
@@ -256,6 +282,7 @@ if len(sys.argv) > 3:
 
 (site / "index.html").write_text(home)
 (site / "phosandkin/index.html").write_text(phos)
+(site / "phosandkin/videos/index.html").write_text(pk_videos)
 (site / "findinglife/index.html").write_text(life)
 (site / "funifold").mkdir(exist_ok=True)
 (site / "funifold/index.html").write_text(fun)
